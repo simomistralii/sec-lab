@@ -227,5 +227,8 @@ class Recorder:
                 return local
             return None
 
+        # Only one sys.settrace tracer runs at a time: another one (a debugger,
+        # or coverage.py's tracer on 3.10 and 3.11) pauses while recording and
+        # is put back after.
         self._saved_trace = sys.gettrace()
         sys.settrace(global_)

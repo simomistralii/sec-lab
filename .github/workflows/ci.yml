@@ -22,12 +22,23 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - name: Install sec-lab and the labs it tests (pinned in labs.txt)
+        shell: bash
         run: |
           python -m pip install --upgrade pip
           pip install -e ".[dev]"
-          pip install -r labs.txt
-      - name: Tests
-        run: python -m pytest --cov=seclab --cov-report=term-missing --cov-fail-under=90
+          # One lab at a time: a lab whose own dependencies do not build on this
+          # Python is skipped (its targets skip too) instead of failing the rest.
+          grep -v '^#' labs.txt | grep . | while read -r req; do
+            pip install "$req" || echo "::warning::could not install ${req%% @*} on Python ${{ matrix.python }}; its targets are skipped"
+          done
+      - name: Tests (coverage is measured on 3.12+, where sys.monitoring lets sec-lab and coverage.py trace side by side)
+        shell: bash
+        run: |
+          if python -c 'import sys; sys.exit(sys.version_info < (3, 12))'; then
+            python -m pytest --cov=seclab --cov-report=term-missing --cov-fail-under=90
+          else
+            python -m pytest
+          fi
       - name: Lint
         run: ruff check src tests tools
       - name: Format
