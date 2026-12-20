@@ -306,6 +306,9 @@ What the results say, against what each lab says about itself:
 * walletlab is TypeScript and not covered yet: fuzzing it needs its npm
   dependencies, and no Python lab parses PSBTs (walletlab builds them with
   bitcoinjs-lib).
+* On Python 3.14 the CI cannot install hd-wallet-lab today (building its
+  `cffi` dependency from source fails there), so its targets are skipped on
+  3.14 and run on 3.10 to 3.13.
 * The labs are pinned in `labs.txt`. A lab change that is not pinned here yet
   is not tested here yet.
 

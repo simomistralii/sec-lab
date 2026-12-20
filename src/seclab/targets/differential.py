@@ -53,11 +53,14 @@ def _expected() -> tuple[type[BaseException], ...]:
 
 # Every lab's own "invalid input" errors, collected lazily.
 def _lab_errors() -> tuple[type[BaseException], ...]:
-    return (
-        ValueError,
-        _mod("hdw.errors").HDWalletError,
-        _mod("chainlab.errors").ChainlabError,
-    )
+    """ValueError and the error bases of the labs that are installed."""
+    out: list[type[BaseException]] = [ValueError]
+    for module, name in (("hdw.errors", "HDWalletError"), ("chainlab.errors", "ChainlabError")):
+        try:
+            out.append(getattr(_mod(module), name))
+        except ImportError:
+            continue
+    return tuple(out)
 
 
 def _base58check() -> Callable[[bytes], object]:
