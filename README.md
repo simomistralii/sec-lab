@@ -55,11 +55,11 @@ table here stops matching them.
 
 ## Quick start
 
-sec-lab is not on PyPI. Install it, and the labs it tests at the commits the
+Install sec-lab, and the labs it tests at the commits the
 committed results come from:
 
 ```console
-$ pip install git+https://github.com/simomistralii/sec-lab
+$ pip install sec-lab
 $ pip install -r https://raw.githubusercontent.com/simomistralii/sec-lab/main/labs.txt
 $ sec-lab list
 $ sec-lab fuzz --lab indexer-lab --runs 50000
