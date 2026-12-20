@@ -35,7 +35,7 @@ jobs:
         env:
           RUNS: ${{ github.event.inputs.runs || '200000' }}
         run: sec-lab fuzz --lab "${{ matrix.lab }}" --runs "$RUNS" --seed "${{ github.run_number }}" --json "fuzz-${{ matrix.lab }}.json"
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: fuzz-${{ matrix.lab }}
@@ -57,7 +57,7 @@ jobs:
           pip install -r labs.txt
       - name: "Measure on a shared cloud runner (noisier than a quiet machine: read |t| with that in mind)"
         run: sec-lab campaign --out timing-run --no-fuzz --timing-scale 2
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         with:
           name: timing
           path: timing-run/

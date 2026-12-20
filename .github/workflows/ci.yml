@@ -54,7 +54,7 @@ jobs:
         run: sec-lab fuzz --runs 3000 --seed "${{ github.run_number }}" --json fuzz-short.json
       - name: Control flow of the secret-handling code (deterministic)
         run: sec-lab ctflow
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: fuzz-short
