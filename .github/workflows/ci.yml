@@ -31,10 +31,10 @@ jobs:
           grep -v '^#' labs.txt | grep . | while read -r req; do
             pip install "$req" || echo "::warning::could not install ${req%% @*} on Python ${{ matrix.python }}; its targets are skipped"
           done
-      - name: Tests (coverage is measured on 3.12+, where sys.monitoring lets sec-lab and coverage.py trace side by side)
+      - name: Tests (coverage is gated where sys.monitoring lets sec-lab and coverage.py trace side by side, and every lab installed)
         shell: bash
         run: |
-          if python -c 'import sys; sys.exit(sys.version_info < (3, 12))'; then
+          if python -c 'import sys, hdw; sys.exit(sys.version_info < (3, 12))' 2>/dev/null; then
             python -m pytest --cov=seclab --cov-report=term-missing --cov-fail-under=90
           else
             python -m pytest
