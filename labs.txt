@@ -1,0 +1,11 @@
+# The labs sec-lab tests, pinned to the commits the committed results were run on.
+# indexer-lab pins registry-lab and rpc-mesh itself; the same commits are used here.
+hd-wallet-lab @ git+https://github.com/simomistralii/hd-wallet-lab@5678028f56494d2d6a5c99066816d1617e213c9a
+watchlab @ git+https://github.com/simomistralii/watchlab@43046b37c1586b34529dfedec100ac2fde4463b6
+registry-lab @ git+https://github.com/simomistralii/registry-lab@6573b0fcc4abae1d3576429b4b7ca771de4959e9
+rpc-mesh @ git+https://github.com/simomistralii/rpc-mesh@138f90498bc146569890b5ecb8268ab19f7a78eb
+ecdlp-lab @ git+https://github.com/simomistralii/ecdlp-lab@53aa5e0b5b656dfbb672978fe0d10ac480e10b30
+np-hard-lab @ git+https://github.com/simomistralii/np-lab@846922ba3e3d0ac672cbdb5999a783aa15cdcc2a
+pcc-lab @ git+https://github.com/simomistralii/pcc-lab@3d651dbbf315cc17f163595169c1de77090aeead
+chainlab @ git+https://github.com/simomistralii/chainlab@4636998035e5b1c0de530ecaca8e881335bd5f7f
+indexer-lab @ git+https://github.com/simomistralii/indexer-lab@e15176ed0a41393ee0c60610f53cf45f2121b9ed

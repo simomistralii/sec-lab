@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="580" viewBox="0 0 1180 580" role="img" aria-label="dudect |t| per secret-handling target, and whether the code path depends on the secret">
+<title>dudect |t| per secret-handling target, and whether the code path depends on the secret</title>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#060a14"/><stop offset="1" stop-color="#0e1730"/></linearGradient>
+<linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee" stop-opacity="0"/><stop offset=".5" stop-color="#22d3ee" stop-opacity=".35"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></linearGradient>
+</defs>
+<style>
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes sweep{from{transform:translateX(-400px)}to{transform:translateX(1400px)}}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.4s ease-out forwards}
+.sweep{animation:sweep 6s linear infinite}
+.pulse{animation:pulse 2.2s ease-in-out infinite}
+.grow{transform-box:fill-box;transform-origin:left;animation:grow 1.6s ease-out both}
+@media (prefers-reduced-motion:reduce){.draw{stroke-dashoffset:0;animation:none}.sweep{display:none}.pulse,.grow{animation:none;opacity:1}}
+</style>
+<rect width="1180" height="580" rx="18" fill="url(#bg)"/>
+<text x="40.0" y="46.0" font-size="22" fill="#eef2ff" text-anchor="start" font-weight="700" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">Does the time, or the path, depend on the secret?</text>
+<text x="40.0" y="72.0" font-size="12" fill="#97a3c2" text-anchor="start" font-weight="400" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">dudect max |t| over percentile crops (log scale); measured on CPython 3.13.18, x86_64</text>
+<line x1="378.2" y1="104" x2="378.2" y2="540" stroke="#15213b" stroke-width="1"/>
+<text x="378.2" y="98.0" font-size="11" fill="#5d6a8c" text-anchor="middle" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">1</text>
+<line x1="448.4" y1="104" x2="448.4" y2="540" stroke="#15213b" stroke-width="1"/>
+<text x="448.4" y="98.0" font-size="11" fill="#5d6a8c" text-anchor="middle" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">4.5</text>
+<line x1="496.6" y1="104" x2="496.6" y2="540" stroke="#15213b" stroke-width="1"/>
+<text x="496.6" y="98.0" font-size="11" fill="#5d6a8c" text-anchor="middle" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">10</text>
+<line x1="650.6" y1="104" x2="650.6" y2="540" stroke="#15213b" stroke-width="1"/>
+<text x="650.6" y="98.0" font-size="11" fill="#5d6a8c" text-anchor="middle" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">100</text>
+<line x1="810.0" y1="104" x2="810.0" y2="540" stroke="#15213b" stroke-width="1"/>
+<text x="810.0" y="98.0" font-size="11" fill="#5d6a8c" text-anchor="middle" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">1000</text>
+<line x1="496.6" y1="104" x2="496.6" y2="540" stroke="#fb7185" stroke-dasharray="4 4" opacity=".7"/>
+<line x1="448.4" y1="104" x2="448.4" y2="540" stroke="#34d399" stroke-dasharray="4 4" opacity=".7"/>
+<text x="840.0" y="98.0" font-size="11" fill="#5d6a8c" text-anchor="start" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">code path over 24 secrets (ctflow)</text>
+<text x="40.0" y="133.0" font-size="13" fill="#eef2ff" text-anchor="start" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">ecdlp-double-and-add</text>
+<text x="40.0" y="148.0" font-size="11" fill="#5d6a8c" text-anchor="start" font-weight="400" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">ecdlp-lab</text>
+<rect class="grow" style="animation-delay:0.00s" x="330" y="122" width="382.5" height="16" rx="8" fill="#fb7185" opacity=".85"/>
+<text x="720.5" y="135.0" font-size="12" fill="#fb7185" text-anchor="start" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">|t| 245.2 leak</text>
+<circle class="pulse" cx="848" cy="130" r="5" fill="#fbbf24"/>
+<text x="862.0" y="135.0" font-size="12" fill="#fbbf24" text-anchor="start" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">splits at ecdlp/scalar_mul.py:163</text>
+<text x="40.0" y="173.0" font-size="13" fill="#eef2ff" text-anchor="start" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">ecdlp-montgomery-ladder</text>
+<text x="40.0" y="188.0" font-size="11" fill="#5d6a8c" text-anchor="start" font-weight="400" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">ecdlp-lab</text>
+<rect class="grow" style="animation-delay:0.10s" x="330" y="162" width="80.4" height="16" rx="8" fill="#34d399" opacity=".85"/>
+<text x="418.4" y="175.0" font-size="12" fill="#34d399" text-anchor="start" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">|t| 2.2 no evidence</text>
+<circle class="pulse" cx="848" cy="170" r="5" fill="#fbbf24"/>
+<text x="862.0" y="175.0" font-size="12" fill="#fbbf24" text-anchor="start" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">splits at ecdlp/scalar_mul.py:192</text>
+<text x="40.0" y="213.0" font-size="13" fill="#eef2ff" text-anchor="start" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">ecdlp-wnaf</text>
+<text x="40.0" y="228.0" font-size="11" fill="#5d6a8c" text-anchor="start" font-weight="400" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">ecdlp-lab</text>
+<rect class="grow" style="animation-delay:0.20s" x="330" y="202" width="270.4" height="16" rx="8" fill="#fb7185" opacity=".85"/>
+<text x="608.4" y="215.0" font-size="12" fill="#fb7185" text-anchor="start" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">|t| 48.0 leak</text>
+<circle class="pulse" cx="848" cy="210" r="5" fill="#fbbf24"/>
+<text x="862.0" y="215.0" font-size="12" fill="#fbbf24" text-anchor="start" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">splits at ecdlp/scalar_mul.py:211</text>
+<text x="40.0" y="253.0" font-size="13" fill="#eef2ff" text-anchor="start" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">chainlab-private-to-public</text>
+<text x="40.0" y="268.0" font-size="11" fill="#5d6a8c" text-anchor="start" font-weight="400" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">chainlab</text>
+<rect class="grow" style="animation-delay:0.30s" x="330" y="242" width="315.9" height="16" rx="8" fill="#fb7185" opacity=".85"/>
+<text x="653.9" y="255.0" font-size="12" fill="#fb7185" text-anchor="start" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">|t| 93.4 leak</text>
+<circle class="pulse" cx="848" cy="250" r="5" fill="#fbbf24"/>
+<text x="862.0" y="255.0" font-size="12" fill="#fbbf24" text-anchor="start" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">splits at crypto/secp256k1.py:57</text>
+<text x="40.0" y="293.0" font-size="13" fill="#eef2ff" text-anchor="start" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">chainlab-ecdsa-sign</text>
+<text x="40.0" y="308.0" font-size="11" fill="#5d6a8c" text-anchor="start" font-weight="400" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">chainlab</text>
+<rect class="grow" style="animation-delay:0.40s" x="330" y="282" width="121.8" height="16" rx="8" fill="#fbbf24" opacity=".85"/>
+<text x="459.8" y="295.0" font-size="12" fill="#fbbf24" text-anchor="start" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">|t| 4.8 inconclusive</text>
+<circle class="pulse" cx="848" cy="290" r="5" fill="#fbbf24"/>
+<text x="862.0" y="295.0" font-size="12" fill="#fbbf24" text-anchor="start" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">splits at crypto/secp256k1.py:58</text>
+<text x="40.0" y="333.0" font-size="13" fill="#eef2ff" text-anchor="start" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">hdw-bip32-hardened-child</text>
+<text x="40.0" y="348.0" font-size="11" fill="#5d6a8c" text-anchor="start" font-weight="400" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">hd-wallet-lab</text>
+<rect class="grow" style="animation-delay:0.50s" x="330" y="322" width="110.7" height="16" rx="8" fill="#34d399" opacity=".85"/>
+<text x="448.7" y="335.0" font-size="12" fill="#34d399" text-anchor="start" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">|t| 3.9 no evidence</text>
+<circle class="pulse" cx="848" cy="330" r="5" fill="#34d399"/>
+<text x="862.0" y="335.0" font-size="12" fill="#34d399" text-anchor="start" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">one path (61 lines)</text>
+<text x="40.0" y="373.0" font-size="13" fill="#eef2ff" text-anchor="start" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">hdw-slip10-ed25519</text>
+<text x="40.0" y="388.0" font-size="11" fill="#5d6a8c" text-anchor="start" font-weight="400" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">hd-wallet-lab</text>
+<rect class="grow" style="animation-delay:0.60s" x="330" y="362" width="65.8" height="16" rx="8" fill="#34d399" opacity=".85"/>
+<text x="403.8" y="375.0" font-size="12" fill="#34d399" text-anchor="start" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">|t| 1.6 no evidence</text>
+<circle class="pulse" cx="848" cy="370" r="5" fill="#34d399"/>
+<text x="862.0" y="375.0" font-size="12" fill="#34d399" text-anchor="start" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">one path (171 lines)</text>
+<text x="40.0" y="413.0" font-size="13" fill="#eef2ff" text-anchor="start" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">hdw-xprv-export</text>
+<text x="40.0" y="428.0" font-size="11" fill="#5d6a8c" text-anchor="start" font-weight="400" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">hd-wallet-lab</text>
+<rect class="grow" style="animation-delay:0.70s" x="330" y="402" width="181.2" height="16" rx="8" fill="#fb7185" opacity=".85"/>
+<text x="519.2" y="415.0" font-size="12" fill="#fb7185" text-anchor="start" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">|t| 12.6 leak</text>
+<circle class="pulse" cx="848" cy="410" r="5" fill="#34d399"/>
+<text x="862.0" y="415.0" font-size="12" fill="#34d399" text-anchor="start" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">one path (358 lines)</text>
+<text x="40.0" y="453.0" font-size="13" fill="#eef2ff" text-anchor="start" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">hdw-mnemonic-to-entropy</text>
+<text x="40.0" y="468.0" font-size="11" fill="#5d6a8c" text-anchor="start" font-weight="400" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">hd-wallet-lab</text>
+<rect class="grow" style="animation-delay:0.80s" x="330" y="442" width="297.4" height="16" rx="8" fill="#fb7185" opacity=".85"/>
+<text x="635.4" y="455.0" font-size="12" fill="#fb7185" text-anchor="start" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">|t| 71.2 leak</text>
+<circle class="pulse" cx="848" cy="450" r="5" fill="#34d399"/>
+<text x="862.0" y="455.0" font-size="12" fill="#34d399" text-anchor="start" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">one path (41 lines)</text>
+<text x="40.0" y="493.0" font-size="13" fill="#eef2ff" text-anchor="start" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">hdw-ecdsa-sign</text>
+<text x="40.0" y="508.0" font-size="11" fill="#5d6a8c" text-anchor="start" font-weight="400" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">hd-wallet-lab</text>
+<rect class="grow" style="animation-delay:0.90s" x="330" y="482" width="100.4" height="16" rx="8" fill="#34d399" opacity=".85"/>
+<text x="438.4" y="495.0" font-size="12" fill="#34d399" text-anchor="start" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">|t| 3.2 no evidence</text>
+<circle class="pulse" cx="848" cy="490" r="5" fill="#34d399"/>
+<text x="862.0" y="495.0" font-size="12" fill="#34d399" text-anchor="start" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">one path (2 lines)</text>
+<text x="40.0" y="564.0" font-size="12" fill="#5d6a8c" text-anchor="start" font-weight="400" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">|t| &gt; 10: the timing depends on the secret. |t| &lt; 4.5: no difference detected at this sample size, which is not a proof.</text>
+</svg>

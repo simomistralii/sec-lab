@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: test (python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install sec-lab and the labs it tests (pinned in labs.txt)
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+          pip install -r labs.txt
+      - name: Tests
+        run: python -m pytest --cov=seclab --cov-report=term-missing --cov-fail-under=90
+      - name: Lint
+        run: ruff check src tests tools
+      - name: Format
+        run: ruff format --check src tests tools
+      - name: Types
+        run: mypy
+      - name: "Figures and README tables are drawn from results/"
+        run: python tools/figures.py --check
+
+  fuzz-short:
+    name: fuzz every target (short)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+          pip install -r labs.txt
+      - name: "3,000 runs per target; any finding not on record fails the job"
+        run: sec-lab fuzz --runs 3000 --seed "${{ github.run_number }}" --json fuzz-short.json
+      - name: Control flow of the secret-handling code (deterministic)
+        run: sec-lab ctflow
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: fuzz-short
+          path: fuzz-short.json

@@ -1,0 +1,152 @@
+{
+ "environment": {
+  "sec_lab": "0.1.0",
+  "python": "3.13.18",
+  "implementation": "CPython",
+  "machine": "x86_64",
+  "system": "Linux"
+ },
+ "labs": {
+  "hd-wallet-lab": "0.1.0",
+  "chainlab": "0.3.1",
+  "watchlab": "0.2.0",
+  "registry-lab": "0.1.0",
+  "rpc-mesh": "0.1.0",
+  "indexer-lab": "0.2.1",
+  "ecdlp-lab": "0.3.0",
+  "np-hard-lab": "0.11.1",
+  "pcc-lab": "0.2.0"
+ },
+ "flows": [
+  {
+   "target": "ecdlp-double-and-add",
+   "lab": "ecdlp-lab",
+   "secrets": 24,
+   "distinct_paths": 24,
+   "lines_per_run": [
+    4378,
+    6934
+   ],
+   "divergence": "ecdlp/scalar_mul.py:163",
+   "verdict": "secret-dependent",
+   "note": "ecdlp-lab is an attack lab; its docs/security.md says Python integers leak timing"
+  },
+  {
+   "target": "ecdlp-montgomery-ladder",
+   "lab": "ecdlp-lab",
+   "secrets": 24,
+   "distinct_paths": 24,
+   "lines_per_run": [
+    10076,
+    10236
+   ],
+   "divergence": "ecdlp/scalar_mul.py:192",
+   "verdict": "secret-dependent",
+   "note": "ecdlp-lab is an attack lab; its docs/security.md says Python integers leak timing"
+  },
+  {
+   "target": "ecdlp-wnaf",
+   "lab": "ecdlp-lab",
+   "secrets": 24,
+   "distinct_paths": 24,
+   "lines_per_run": [
+    5696,
+    6819
+   ],
+   "divergence": "ecdlp/scalar_mul.py:211",
+   "verdict": "secret-dependent",
+   "note": "ecdlp-lab is an attack lab; its docs/security.md says Python integers leak timing"
+  },
+  {
+   "target": "chainlab-private-to-public",
+   "lab": "chainlab",
+   "secrets": 24,
+   "distinct_paths": 24,
+   "lines_per_run": [
+    3094,
+    4372
+   ],
+   "divergence": "crypto/secp256k1.py:57",
+   "verdict": "secret-dependent",
+   "note": "chainlab SECURITY.md: 'The cryptography is not constant time ... Do not sign high-value mainnet transactions'"
+  },
+  {
+   "target": "chainlab-ecdsa-sign",
+   "lab": "chainlab",
+   "secrets": 24,
+   "distinct_paths": 24,
+   "lines_per_run": [
+    4034,
+    4315
+   ],
+   "divergence": "crypto/secp256k1.py:58",
+   "verdict": "secret-dependent",
+   "note": "chainlab SECURITY.md: 'The cryptography is not constant time ... Do not sign high-value mainnet transactions'"
+  },
+  {
+   "target": "hdw-bip32-hardened-child",
+   "lab": "hd-wallet-lab",
+   "secrets": 24,
+   "distinct_paths": 1,
+   "lines_per_run": [
+    61,
+    61
+   ],
+   "divergence": "",
+   "verdict": "same path",
+   "note": "hd-wallet-lab SECURITY.md lists timing and side channels as out of scope"
+  },
+  {
+   "target": "hdw-slip10-ed25519",
+   "lab": "hd-wallet-lab",
+   "secrets": 24,
+   "distinct_paths": 1,
+   "lines_per_run": [
+    171,
+    171
+   ],
+   "divergence": "",
+   "verdict": "same path",
+   "note": "hd-wallet-lab SECURITY.md lists timing and side channels as out of scope"
+  },
+  {
+   "target": "hdw-xprv-export",
+   "lab": "hd-wallet-lab",
+   "secrets": 24,
+   "distinct_paths": 1,
+   "lines_per_run": [
+    358,
+    358
+   ],
+   "divergence": "",
+   "verdict": "same path",
+   "note": "hd-wallet-lab SECURITY.md lists timing and side channels as out of scope"
+  },
+  {
+   "target": "hdw-mnemonic-to-entropy",
+   "lab": "hd-wallet-lab",
+   "secrets": 24,
+   "distinct_paths": 1,
+   "lines_per_run": [
+    41,
+    41
+   ],
+   "divergence": "",
+   "verdict": "same path",
+   "note": "hd-wallet-lab SECURITY.md lists timing and side channels as out of scope"
+  },
+  {
+   "target": "hdw-ecdsa-sign",
+   "lab": "hd-wallet-lab",
+   "secrets": 24,
+   "distinct_paths": 1,
+   "lines_per_run": [
+    2,
+    2
+   ],
+   "divergence": "",
+   "verdict": "same path",
+   "note": "hd-wallet-lab SECURITY.md lists timing and side channels as out of scope; signing itself is libsecp256k1, which is written to be constant time"
+  }
+ ]
+}

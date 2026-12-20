@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="330" viewBox="0 0 1000 330" role="img" aria-label="Distinct findings per target, before and after the fixes">
+<title>Distinct findings per target, before and after the fixes</title>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#060a14"/><stop offset="1" stop-color="#0e1730"/></linearGradient>
+<linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee" stop-opacity="0"/><stop offset=".5" stop-color="#22d3ee" stop-opacity=".35"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></linearGradient>
+</defs>
+<style>
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes sweep{from{transform:translateX(-400px)}to{transform:translateX(1400px)}}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.4s ease-out forwards}
+.sweep{animation:sweep 6s linear infinite}
+.pulse{animation:pulse 2.2s ease-in-out infinite}
+.grow{transform-box:fill-box;transform-origin:left;animation:grow 1.6s ease-out both}
+@media (prefers-reduced-motion:reduce){.draw{stroke-dashoffset:0;animation:none}.sweep{display:none}.pulse,.grow{animation:none;opacity:1}}
+</style>
+<rect width="1000" height="330" rx="18" fill="url(#bg)"/>
+<text x="40.0" y="46.0" font-size="22" fill="#eef2ff" text-anchor="start" font-weight="700" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">Distinct findings, before and after the fixes</text>
+<text x="40.0" y="72.0" font-size="12" fill="#97a3c2" text-anchor="start" font-weight="400" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">same harnesses, same seed, 20,000 runs each; before: before the fixes: indexer-lab 7f336e7 and chainlab 8ec9cac (main on 20</text>
+<text x="40.0" y="125.0" font-size="13" fill="#eef2ff" text-anchor="start" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">chainlab-btc-tx</text>
+<rect class="grow" style="animation-delay:0.00s" x="300" y="110" width="21.7" height="12" rx="6" fill="#fb7185" opacity=".85"/>
+<rect class="grow" style="animation-delay:0.60s" x="300" y="124" width="4.0" height="8" rx="4" fill="#34d399"/>
+<text x="333.7" y="121.0" font-size="12" fill="#fb7185" text-anchor="start" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">1 before</text>
+<text x="316.0" y="133.0" font-size="12" fill="#34d399" text-anchor="start" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">0 after</text>
+<text x="40.0" y="159.0" font-size="13" fill="#eef2ff" text-anchor="start" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">indexer-rlp</text>
+<rect class="grow" style="animation-delay:0.12s" x="300" y="144" width="21.7" height="12" rx="6" fill="#fb7185" opacity=".85"/>
+<rect class="grow" style="animation-delay:0.72s" x="300" y="158" width="4.0" height="8" rx="4" fill="#34d399"/>
+<text x="333.7" y="155.0" font-size="12" fill="#fb7185" text-anchor="start" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">1 before</text>
+<text x="316.0" y="167.0" font-size="12" fill="#34d399" text-anchor="start" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">0 after</text>
+<text x="40.0" y="193.0" font-size="13" fill="#eef2ff" text-anchor="start" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">indexer-token-logs</text>
+<rect class="grow" style="animation-delay:0.24s" x="300" y="178" width="21.7" height="12" rx="6" fill="#fb7185" opacity=".85"/>
+<rect class="grow" style="animation-delay:0.84s" x="300" y="192" width="4.0" height="8" rx="4" fill="#34d399"/>
+<text x="333.7" y="189.0" font-size="12" fill="#fb7185" text-anchor="start" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">1 before</text>
+<text x="316.0" y="201.0" font-size="12" fill="#34d399" text-anchor="start" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">0 after</text>
+<text x="40.0" y="227.0" font-size="13" fill="#eef2ff" text-anchor="start" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">indexer-node-block</text>
+<rect class="grow" style="animation-delay:0.36s" x="300" y="212" width="520.0" height="12" rx="6" fill="#fb7185" opacity=".85"/>
+<rect class="grow" style="animation-delay:0.96s" x="300" y="226" width="4.0" height="8" rx="4" fill="#34d399"/>
+<text x="832.0" y="223.0" font-size="12" fill="#fb7185" text-anchor="start" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">24 before</text>
+<text x="316.0" y="235.0" font-size="12" fill="#34d399" text-anchor="start" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">0 after</text>
+<text x="40.0" y="261.0" font-size="13" fill="#eef2ff" text-anchor="start" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">diff-rlp</text>
+<rect class="grow" style="animation-delay:0.48s" x="300" y="246" width="21.7" height="12" rx="6" fill="#fb7185" opacity=".85"/>
+<rect class="grow" style="animation-delay:1.08s" x="300" y="260" width="4.0" height="8" rx="4" fill="#34d399"/>
+<text x="333.7" y="257.0" font-size="12" fill="#fb7185" text-anchor="start" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">1 before</text>
+<text x="316.0" y="269.0" font-size="12" fill="#34d399" text-anchor="start" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">0 after</text>
+<text x="40.0" y="308.0" font-size="12" fill="#5d6a8c" text-anchor="start" font-weight="400" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">a finding: an exception outside the parser&#x27;s contract, a hang, a second spelling accepted, or two labs disagreeing</text>
+</svg>

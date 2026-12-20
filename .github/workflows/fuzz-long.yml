@@ -1,0 +1,63 @@
+name: Long fuzz and timing
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+    inputs:
+      runs:
+        description: "runs per fuzz target"
+        default: "200000"
+
+permissions:
+  contents: read
+
+jobs:
+  fuzz:
+    name: fuzz ${{ matrix.lab }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        lab: [hd-wallet-lab, chainlab, watchlab, registry-lab, rpc-mesh, indexer-lab, ecdlp-lab, np-lab, pcc-lab]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+          pip install -r labs.txt
+      - name: "Fuzz (the seed changes every night, so each night explores new ground)"
+        env:
+          RUNS: ${{ github.event.inputs.runs || '200000' }}
+        run: sec-lab fuzz --lab "${{ matrix.lab }}" --runs "$RUNS" --seed "${{ github.run_number }}" --json "fuzz-${{ matrix.lab }}.json"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: fuzz-${{ matrix.lab }}
+          path: fuzz-${{ matrix.lab }}.json
+
+  timing:
+    name: dudect timing (statistical, informational)
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+          pip install -r labs.txt
+      - name: "Measure on a shared cloud runner (noisier than a quiet machine: read |t| with that in mind)"
+        run: sec-lab campaign --out timing-run --no-fuzz --timing-scale 2
+      - uses: actions/upload-artifact@v6
+        with:
+          name: timing
+          path: timing-run/
